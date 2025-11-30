@@ -1,0 +1,195 @@
+import { Meta } from '@storybook/blocks'
+import Image from 'next/image'
+import '../styles/docs.css'
+import Accessibility from '../assets/accessibility.png'
+import AddonLibrary from '../assets/addon-library.png'
+import Assets from '../assets/assets.png'
+import Context from '../assets/context.png'
+import Discord from '../assets/discord.svg'
+import Docs from '../assets/docs.png'
+import FigmaPlugin from '../assets/figma-plugin.png'
+import Github from '../assets/github.svg'
+import Share from '../assets/share.png'
+import Styling from '../assets/styling.png'
+import Testing from '../assets/testing.png'
+import Theming from '../assets/theming.png'
+import Tutorials from '../assets/tutorials.svg'
+import Youtube from '../assets/youtube.svg'
+
+<Meta title="JavaScript" />
+
+<div className="sb-container">
+# JavaScriptについて
+JavaScriptの記述には中間言語としてTypeScriptを使用します。
+
+コーディングスタイルについては[Google TypeScript Style Guide](https://google.github.io/styleguide/tsguide.html)を元にします。
+以下に、Google TypeScript Style Guideの主な内容をサマリとしてまとめます。
+
+## 目標
+
+- 特に言語に慣れていないユーザーにとって、問題を引き起こすことが知られているパターンを避けられること。
+- プロジェクト全体のコードは、無関係なバリエーション間でも一貫していること。
+- コードは長期的に保守可能であること。
+- コードレビュー担当者は、恣意的なルールを強制するのではなく、コードの品質を向上させることを重要視する。
+
+## 命名規則
+
+### 全般
+
+全体的な命名規則は以下となります。
+
+- UpperCamelCase：クラス / インターフェイス / 型 / 列挙型 / デコレータ / 型パラメータ
+- lowerCamelCase：変数 / パラメータ / 関数 / メソッド / プロパティ / モジュールエイリアス
+- CONSTANT_CASE：enum 値を含むグローバル定数値、変更されないように意図している値
+
+### ネーミングスタイル
+
+- プライベート プロパティまたはメソッドには末尾または先頭のアンダースコア `_` を使用しないでください
+- オプションのパラメータには `opt_` プレフィックスを使用しないでください
+- クラスのインターフェイスを導入するときは、そのインターフェイスがそもそも存在する理由を表す名前を付ける
+
+### わかりやすい名前
+
+- 名前は、新しい読者にとってわかりやすいものでなければなりません
+- プロジェクト外のメンバーにとってあいまいな略語や馴染みのない略語は使用しないでください
+- 単語内の文字を削除して省略したりしないでください。例外として、エクスポートされた API の一部ではない引数を含む10 行以下のスコープ内の変数は、短い (単一文字など) 変数名を使用できます
+
+## コメントとJSDoc
+
+### コメントの種類
+
+- `/** JSDoc */`：ドキュメント用のコメント(コードのユーザーが読むべきコメント)
+- `// line comments`：実装コメント(コード自体の実装のみに関係するコメント)
+
+### JSDoc
+
+JSDocルールは基本的にはGoogle JavaScript Style Guideに従います
+
+- @paramや@returnブロックで型を宣言しない
+- implements、@enum、@private、@overrideなどのキーワードを使うコードに@implements、@enum、@private、@overrideなどを書かない
+
+```TypeScript
+/** クラスの説明文 */
+class ParamProps {
+  /**
+   * @param percolator パラメーターの説明文
+   * @param beans パラメーターの説明文
+   */
+  constructor(
+    private readonly percolator: Percolator,
+    private readonly beans: CoffeeBean[]) {}
+}
+```
+
+## 型推論
+
+自明に推論された型の型アノテーションは省略します
+
+```TypeScript
+const x: boolean = true;  // 悪い例: 'boolean' 型なのが自明
+const x = true;  // 良い例
+
+const x : Set < string > = new Set (); // 悪い例: 'Set' は初期化から自明に推論されます
+const x = new Set <string>(); // 良い例
+
+const value = await rpc.getSomeValue().transform(); // 悪い例: 注釈がないと'value' の型を推論するのは困難です
+const value: string[] = await rpc.getSomeValue().transform(); // 良い例
+```
+
+## 変数
+
+- 変数を宣言するには、常に`const`または`let`を使用すること
+- 変数を再割り当てする必要がない限り、デフォルトで`const`を使用すること
+- `var`は使用禁止
+
+```TypeScript
+var foo = someValue ; // 悪い例: varのスコープは複雑であり、バグの原因となります。
+```
+
+## 関数式
+
+必要に応じて、`function`またはブロックを含むアロー関数`() => {}`を使用します。
+
+```TypeScript
+// トップレベルの関数は関数宣言を使う
+function someFunction() {
+  const receipts = books.map((b: Book) => {
+    const receipt = payMoney(b.price);
+    recordTransaction(receipt);
+    return receipt;
+  });
+
+  const longThings = myValues.filter(v => v.length > 1000).map(v => String(v));
+
+  function payMoney(amount: number) {
+    // 関数宣言は問題ないが、その中で`this`にアクセスしないこと
+  }
+
+  // ネストされたアロー関数は、constに代入することができる。
+  const computeTax = (amount: number) => amount * 0.12;
+}
+```
+
+## ts-ignore
+
+`@ts-ignore`、`@ts-expect-error`、 `@ts-nocheck`は使用しないこと
+
+## Nullable / undefined type aliases
+
+型エイリアスのUnionTypeに`|null`、`|undefined`を含めないこと
+
+```TypeScript
+// 悪い例: |undefinedが含まれている
+type CoffeeResponse = Latte|Americano|undefined;
+
+class CoffeeService {
+  getLatte(): CoffeeResponse { ... };
+}
+
+// 良い例: 型使用時にnullbableとする
+type CoffeeResponse = Latte|Americano;
+
+class CoffeeService {
+  getLatte(): CoffeeResponse|undefined { ... };
+}
+
+// 最適: null値が発生する場所の近くでnull値を処理する必要があります
+type CoffeeResponse = Latte|Americano;
+
+class CoffeeService {
+  getLatte(): CoffeeResponse {
+    return assert(fetchResponse(), 'Coffee maker is broken, file a ticket');
+  };
+}
+```
+
+## インターフェイスと型エイリアス
+
+オブジェクトの型を宣言する場合は、オブジェクトリテラル式の型エイリアスの代わりにインターフェイスを使用します
+
+- これらの形式はほぼ同等であるため、ばらつきを防ぐため
+- [インターフェイスを好む興味深い技術的な理由](https://ncjamieson.com/prefer-interfaces/)もあります
+
+```TypeScript
+// 非推奨: 型エイリアス
+type User = {
+  firstName: string,
+  lastName: string,
+}
+
+// 良い例：　インターフェイスを利用
+interface User {
+  firstName: string;
+  lastName: string;
+}
+```
+
+## any型は使用しない
+
+- any型は使用しないことを検討してください
+- any型を使用する場合は次のいずれかを検討してください
+  1. より具体的なタイプを指定してください
+  2. unknownを使用してください
+  3. lintの警告を抑制し、その理由を文書化してください
+
+</div>

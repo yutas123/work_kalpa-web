@@ -1,0 +1,80 @@
+import { Meta } from '@storybook/blocks'
+import '../styles/docs.css'
+
+<Meta title="Coding" />
+
+<div className="sb-container">
+# コーディングガイドライン
+
+## MUI Design Kit
+
+### components の使用
+
+画面を構成するコンポーネントは、MUI Design Kitのメインコンポーネントを使用します。<br />
+各インスタンスを右クリックして、メインコンポーネントを確認できます。<br />
+各インスタンスは属性を変更して使うようにしてください。<br />
+メインコンポーネントがデフォルトと異なる場合は、themes.tsxのテーマを変更してください。
+
+例：<br />
+（誤）
+
+```tsx
+// page.tsx
+<Pagination
+  count={pageCount}
+  page={page}
+  showFirstButton
+  showLastButton
+  onChange={handleChange}
+  sx={{
+    '& .Mui-selected': {
+      color: '#DB0032',
+      backgroundColor: 'rgba(219, 0, 50, 0.12) !important',
+      border: '1px solid rgba(219, 0, 50, 0.5)',
+    },
+  }}
+/>
+```
+
+（正）
+
+```tsx
+// page.tsx
+<Pagination
+  count={pageCount}
+  page={page}
+  showFirstButton
+  showLastButton
+  onChange={handleChange}
+  color="primary"
+  size="large"
+  variant="outlined"
+/>
+```
+
+```tsx
+// theme.ts
+const theme = createTheme({
+  //...
+  components: {
+    //...
+    MuiPagination: {
+      styleOverrides: {
+        ul: ({ ownerState }) => ({
+          ...(ownerState.color === 'primary' &&
+            ownerState.variant === 'outlined' && {
+              '& .MuiPaginationItem-firstLast': {
+                border: 'none !important',
+              },
+              '& .MuiPaginationItem-previousNext': {
+                border: 'none !important',
+              },
+            }),
+        }),
+      },
+    },
+  },
+})
+```
+
+</div>

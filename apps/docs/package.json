@@ -1,0 +1,27 @@
+{
+  "name": "@kalpa-web/docs",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "storybook dev -p 6006",
+    "build-storybook": "storybook build",
+    "chromatic": "bunx chromatic --project-token=chpt_6342012d318a7a9",
+    "deploy": "bunx chromatic --project-token=chpt_6342012d318a7a9"
+  },
+  "dependencies": {
+    "storybook": "^8.5.1",
+    "@storybook/addon-essentials": "^8.5.1",
+    "@storybook/addon-interactions": "^8.5.1",
+    "@storybook/addon-links": "^8.5.1",
+    "@storybook/addon-onboarding": "^8.5.1",
+    "@storybook/nextjs": "^8.5.1",
+    "@storybook/testing-library": "^0.2.2",
+    "@storybook/react": "^8.5.1",
+    "ajv": "^8.17.1"
+  },
+  "devDependencies": {
+    "@kalpa-web/typescript-config": "*",
+    "chromatic": "^11.25.1",
+    "eslint-plugin-storybook": "^0.11"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "extends": "@kalpa-web/typescript-config/nextjs.json",
+  "compilerOptions": {
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "paths": {
+      "@/*": [
+        "./src/*"
+      ]
+    }
+  },
+  "include": [
+    "**/*.ts",
+    "**/*.tsx",
+    "../../packages/types/src/**/*.d.ts",
+    ".next/types/**/*.ts",
+    "next-env.d.ts",
+    "next.config.ts",
+    "dist/types/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules"
+  ]
+}

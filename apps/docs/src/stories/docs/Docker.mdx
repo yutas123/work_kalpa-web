@@ -1,0 +1,37 @@
+import { Meta } from '@storybook/blocks'
+import Image from 'next/image'
+import '../styles/docs.css'
+import Accessibility from '../assets/accessibility.png'
+import AddonLibrary from '../assets/addon-library.png'
+import Assets from '../assets/assets.png'
+import Context from '../assets/context.png'
+import Discord from '../assets/discord.svg'
+import Docs from '../assets/docs.png'
+import FigmaPlugin from '../assets/figma-plugin.png'
+import Github from '../assets/github.svg'
+import Share from '../assets/share.png'
+import Styling from '../assets/styling.png'
+import Testing from '../assets/testing.png'
+import Theming from '../assets/theming.png'
+import Tutorials from '../assets/tutorials.svg'
+import Youtube from '../assets/youtube.svg'
+
+<Meta title="Docker" />
+
+<div className="sb-container">
+# Docker Document
+
+## ディレクトリー構成
+
+<pre className="sb-code">
+  {`
+  .docker
+  ├── docker-compose-dev.yml 開発環境のコンテナの定義ファイル
+  ├── docker-compose-prod.yml 本番環境のコンテナの定義ファイル
+  ├── docker-compose.yml 開発・本番環境のコンテナの定義ファイル
+  ├── Dockerfile.dev 開発環境イメージの設定ファイル
+  └── Dockerfile.prod 本番環境イメージの設定ファイル
+  `}
+</pre>
+
+</div>

@@ -1,0 +1,17 @@
+name: PVT_KALPA-WEB
+services:
+  bun:
+    build:
+      context: .
+      dockerfile: ./bun/Dockerfile
+    command: sh -c 'bun install && tail -f /dev/null'
+    container_name: bun-turborepo
+    volumes:
+      - ../:/app:rw,delegated
+    ports:
+      - '3000:3000'
+      - '3001:3001'
+      - '3002:3002'
+      - '3003:3003'
+      - '6006:6006'
+    tty: true

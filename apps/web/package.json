@@ -1,0 +1,20 @@
+{
+  "name": "@kalpa-web/web",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --port 3000",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint --max-warnings 0",
+    "check-types": "tsc --noEmit",
+    "deploy": "bun ../../scripts/deploy.ts"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@kalpa-web/typescript-config": "*",
+    "@kalpa-web/ui": "*",
+    "@kalpa-web/core": "*"
+  }
+}

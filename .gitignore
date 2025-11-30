@@ -1,0 +1,7 @@
+node_modules
+!*.local.example
+.ftpconfig
+.next
+.turbo
+dist
+storybook-static

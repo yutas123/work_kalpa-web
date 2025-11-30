@@ -1,0 +1,207 @@
+import { Meta } from '@storybook/blocks'
+import Image from 'next/image'
+import '../styles/docs.css'
+import Accessibility from '../assets/accessibility.png'
+import AddonLibrary from '../assets/addon-library.png'
+import Architecture01 from '../assets/architecture/architecture-01.png'
+import Architecture02 from '../assets/architecture/architecture-02.png'
+import Architecture03 from '../assets/architecture/architecture-03.png'
+import Architecture04 from '../assets/architecture/architecture-04.png'
+import Architecture05 from '../assets/architecture/architecture-05.png'
+import Assets from '../assets/assets.png'
+import Context from '../assets/context.png'
+import Discord from '../assets/discord.svg'
+import Docs from '../assets/docs.png'
+import FigmaPlugin from '../assets/figma-plugin.png'
+import Github from '../assets/github.svg'
+import Share from '../assets/share.png'
+import Styling from '../assets/styling.png'
+import Testing from '../assets/testing.png'
+import Theming from '../assets/theming.png'
+import Tutorials from '../assets/tutorials.svg'
+import Youtube from '../assets/youtube.svg'
+import { RightArrow } from '../components/RightArrow'
+
+<Meta title="Kalpa introduction" />
+
+<div className="sb-container">
+  <div className="sb-section-title"># Kalpa Frontend Project</div>
+</div>
+<div className="sb-container">
+  <div className="sb-section-title">
+    ## KALPA フロントエンドアーキテクチャ基本方針
+    <p className="sb-time">
+      <time>2023/7/10</time>
+    </p>
+  </div>
+  <div className="sb-section">
+    <div className="sb-features-grid">
+      <div className="sb-grid-item">
+        <Image
+          width={0}
+          height={0}
+          style={{ width: '100%', height: 'auto' }}
+          src={Architecture01}
+        />
+        <h4 className="sb-section-item-heading">システム全体概要図</h4>
+        <p className="sb-section-item-paragraph">
+          本システム全体の概要図と、本ドキュメントが扱う範囲を示す。
+        </p>
+      </div>
+      <div className="sb-grid-item">
+        <Image
+          width={0}
+          height={0}
+          style={{ width: '100%', height: 'auto' }}
+          src={Architecture02}
+        />
+        <h4 className="sb-section-item-heading">
+          フロントエンドアーキテクチャ概要図
+        </h4>
+        <p className="sb-section-item-paragraph">
+          以下に本システム全体の概要図と、本ドキュメントが扱う範囲を示す。
+        </p>
+        <p className="sb-section-item-paragraph">
+          <ol>
+            <li>
+              クライアント(Webブラウザ)から静的リソースとしてHTMLおよび、紐づくJavaScript
+              / 画像などのアセットをリクエスト
+            </li>
+            <li>
+              ブラウザ上でSPAを構成し、以降の画面はブラウザ側のJavaScriptで画面を描画
+            </li>
+            <li>SPAからサーバにAPI通信を行い、必要な情報を取得・更新する</li>
+          </ol>
+        </p>
+      </div>
+      <div className="sb-grid-item">
+        <Image
+          width={0}
+          height={0}
+          style={{ width: '100%', height: 'auto' }}
+          src={Architecture03}
+        />
+        <h4 className="sb-section-item-heading">構成管理（CI/CD）</h4>
+        <p className="sb-section-item-paragraph">
+          本プロジェクトでは品質の担保とデプロイプロセスの効率化を目的とし、下記構成でCI/CDを実施する。
+        </p>
+      </div>
+      <div className="sb-grid-item">
+        <Image
+          width={0}
+          height={0}
+          style={{ width: '100%', height: 'auto' }}
+          src={Architecture04}
+        />
+        <h4 className="sb-section-item-heading">
+          運用方針（リポジトリ・ブランチルール）
+        </h4>
+        <p className="sb-section-item-paragraph">
+          <ul>
+            <li>ブランチ運用は、GitFlowのワークフローに基づくものとする</li>
+            <li>
+              事業者向けのカスタム開発を実施する際は、ベース開発リポジトリのmainブランチをフォークし、新しいリポジトリを作成する。
+            </li>
+          </ul>
+        </p>
+      </div>
+      <div className="sb-grid-item">
+        <Image
+          width={0}
+          height={0}
+          style={{ width: '100%', height: 'auto' }}
+          src={Architecture05}
+        />
+      </div>
+      <div className="sb-grid-item">
+        <h4 className="sb-section-item-heading">運用方針（バージョン管理）</h4>
+        <p className="sb-section-item-paragraph">
+          事業者向けのカスタム開発と並行してベースの開発が継続的に行われるようにするため、以下2つのバージョンを定義する。
+          <ul>
+            <li>
+              ベースバージョン：どの段階のベースから展開されたアプリかを識別するためのバージョン
+              ベース開発により更新され、カスタム開発時は固定される
+            </li>
+            <li>
+              アプリバージョン：事業者向けのカスタム開発時に付与されるバージョン
+              提供するアプリの開発状況により更新される（ベース開発のリポジトリでは
+              0 . 0 . 0 固定）
+            </li>
+          </ul>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+<div className="sb-addon">
+  <div className="sb-addon-text full-width">
+    <h4>主要技術・使用ライブラリ一覧</h4>
+    <table className="sb-addon-table">
+      <thead>
+        <tr>
+          <th>項目</th>
+          <th>分類</th>
+          <th>名称</th>
+          <th>バージョン</th>
+          <th>説明（主な選定理由・使用用途）</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Webフレームワーク</td>
+          <td>ベース</td>
+          <td>Next.js</td>
+          <td>V13.4.9</td>
+          <td>
+            <b>開発効率性</b>
+            Webフレームワークを用いることにより、Webアプリ開発において必要な基本的な機能を利用することができ、かつ一般的な開発のベストプラクティスを享受できる。
+            <b>新規メンバの参入のしやすさ</b>
+            予め用意されたコーデイングの方針に従うことでメンバ間の記述に統一性を持たせることができる。また、Next.js(React.js)は現状のフロントエンドにおいて一般的なスキルセットであり、新規メンバの参入が用意となる。
+          </td>
+        </tr>
+        <tr>
+          <td>UIフレームワーク</td>
+          <td>UI</td>
+          <td>React.js</td>
+          <td>***</td>
+          <td>
+            <b>フレームワークの独自性が少ない</b>
+            一般的にReact.jsよりVue.jsの方がフレームワーク独自の記述を用いるケースが多いとされる。対してReact.jsは素のJavaScriptに近い記述とされており、より一般的なスキルで対応することができる。
+            <b>長期的な開発ベースとなりうる</b>
+            Vue.jsは2.0→3.0における破壊的変更や、フレームワークの記述方針が2つに分かれている(OptionsAPI
+            /
+            CompositionAPI)など、将来的に一般性が失われる可能性が高い。対してReact.jsはHooksなどの機能追加はあるが、基本的な後方互換性を保っていることから、React.js自体の一般性が失われない限りは技術負債が生まれにくいと考えられる。
+          </td>
+        </tr>
+        <tr>
+          <td>Webフレームワーク</td>
+          <td>ベース</td>
+          <td>Next.js</td>
+          <td>V13.4.9</td>
+          <td>
+            <b>開発効率</b>
+            Webアプリ開発において共通で使用されるUIコンポーネントを、そのまま再利用することができるため、実装スピードの向上・一定の品質担保が見込まれる。
+            <b>デザイン・ネイティブアプリとの連携</b>
+            本プロジェクトはネイティブアプリ(Flutter)の開発も含まれるため、Material
+            Designに基づいたライブラリを採用することでデザインの基本概念を共有することができる。
+            <br />
+            ※MUIは2023/7時点でMaterialDesign3.0非対応(2.0ベース)だが、対応予告はあり
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <p className="sb-section-item-paragraph">ベース開発時に適宜追加する</p>
+    {/* <a
+        href="https://storybook.js.org/integrations/"
+        target="_blank"
+      >Discover all addons<RightArrow /></a> */}
+  </div>
+  <div className="sb-addon-img">
+    <Image
+      width={650}
+      height={347}
+      src={AddonLibrary}
+      alt="Integrate your tools with Storybook to connect workflows."
+    />
+  </div>
+</div>

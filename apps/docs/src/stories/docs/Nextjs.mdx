@@ -1,0 +1,121 @@
+import { Meta } from '@storybook/blocks'
+import Image from 'next/image'
+import '../styles/docs.css'
+import Accessibility from '../assets/accessibility.png'
+import AddonLibrary from '../assets/addon-library.png'
+import Assets from '../assets/assets.png'
+import Context from '../assets/context.png'
+import Discord from '../assets/discord.svg'
+import Docs from '../assets/docs.png'
+import FigmaPlugin from '../assets/figma-plugin.png'
+import Github from '../assets/github.svg'
+import Share from '../assets/share.png'
+import Styling from '../assets/styling.png'
+import Testing from '../assets/testing.png'
+import Theming from '../assets/theming.png'
+import Tutorials from '../assets/tutorials.svg'
+import Youtube from '../assets/youtube.svg'
+import { RightArrow } from '../components/RightArrow'
+
+<Meta title="Nextjs" />
+
+<div className="sb-container">
+  <div className="sb-section-title"># ディレクトリー構成</div>
+</div>
+<div className="sb-container">
+  <div className="sb-section-title">## NextJSディレクトリー構成</div>
+  <pre className="sb-code">
+    {`
+    PVT_KALPA-WEB
+    ├── public 静的ファイル
+    ├── src next.jsソースコード
+    │ ├── app
+    │ │ ├── (xxxxxx) Route Group
+    │ │ │ ├── layout.tsx レイアウト固定ファイル
+    │ │ │ ├── template.tsx テンプレート固定ファイル（オプション）
+    │ │ │ └── page.tsx ページ固定ファイル
+    │ │ ├── layout.tsx レイアウト固定ファイル
+    │ │ ├── template.tsx テンプレート固定ファイル（オプション）
+    │ │ └── page.tsx ページ固定ファイル
+    ├── components コンポーネント一個まとめるフォルダー
+    │ ├── components名.tsx コンポーネント
+    │ ├── components.stories.ts コンポーネントstoreis作成
+    └── styled.ts styled使用する場合
+    ├── lib PJ固有のライブラリー
+    ├── pages next.js Pages Router 固定ページ用
+    │ ├── xxxxxx 下層ページ
+    │ │ └── index.tsx 下層ページコンテンツ
+    │ ├── _document.tsx
+    │ │ ├── _app.tsx
+    │ │ └── index.tsx
+    │ ├── stories Storybook Story管理
+    │ ├── type 型を管理するフォルダー
+    │ │ ├── index.ts 全体型を管理するファイル
+    │ │ └── components 全コンポーネント型を管理するフォルダー
+    │ │ └── components名.ts コンポーネント型
+    │ └── utils ユーティリティーfunction
+    ├── next-env.d.ts next.js設定タイプファイル（レポジトリーにアップしない））
+    ├── next.config.js next.js設定ファイル
+    └── package.json パッケージ設定ファイル
+    `}
+  </pre>
+</div>
+<div className="sb-container">
+  <div className="sb-section-title">## Router 設定</div>
+</div>
+<div className="sb-section sb-socials">
+  <div className="sb-section-item">
+    ### APP Router
+    <br />
+    (src/app)
+    <p>
+      ネイティブアプリに近い、固定レイアウトある場合（グローバルメニューが随時にブラウザーに表示される時など）におすすめ。ページごとにLayoutコンポーネントimportする手間がない
+    </p>
+    <a
+      href="https://nextjs.org/docs/app/building-your-application/upgrading/app-router-migration"
+      target="_blank"
+    >
+      See more
+      <RightArrow />
+    </a>
+  </div>
+  <div className="sb-section-item">
+    ### APP Router Group
+    <br />
+    (src/app/(xxxxxx))
+    <p>
+      URLを変更せずにルートを整理するために、関連するルートをグループ化します。かっこ内のフォルダはURLから省略されます（例：（マーケティング）または（ショップ））。
+    </p>
+    <a
+      href="https://nextjs.org/docs/app/building-your-application/routing/route-groups#convention"
+      target="_blank"
+    >
+      See more
+      <RightArrow />
+    </a>
+  </div>
+  <div className="sb-section-item">
+    ### Pages Router
+    <br />
+    (src/pages)
+    <p>
+      NextJS従来の設定、カスタマイズしやすい、いろんな場面に使える、デメリットはクライアント仕様とサーバー仕様が混在していてエラーがチェックしづらい
+    </p>
+    <a
+      href="https://nextjs.org/docs/app/building-your-application/routing#nested-routes"
+      target="_blank"
+    >
+      See more
+      <RightArrow />
+    </a>
+  </div>
+</div>
+<div className="sb-container">
+  <br />
+  <a
+    href="https://nextjs.org/docs/getting-started/project-structure"
+    target="_blank"
+  >
+    もっと詳しい情報はこちら <RightArrow />
+  </a>
+</div>

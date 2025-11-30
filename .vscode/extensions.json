@@ -1,0 +1,9 @@
+{
+  "recommendations": [
+    "dbaeumer.vscode-eslint",
+    "styled-components.vscode-styled-components",
+    "unifiedjs.vscode-mdx",
+    "ms-azuretools.vscode-docker"
+    // "Vercel.turbo-vsc"
+  ]
+}

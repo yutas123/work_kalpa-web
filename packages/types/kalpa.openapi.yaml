@@ -1,0 +1,2325 @@
+openapi: 3.0.1
+info:
+  title: kalpa
+  description: ''
+  version: 1.0.0
+tags:
+  - name: フィード
+  - name: マイページ
+  - name: お知らせ
+  - name: ユーザー
+paths:
+  /api/service/v1/feeds:
+    get:
+      summary: フィード全件取得
+      deprecated: false
+      description: ''
+      tags:
+        - フィード
+      parameters:
+        - name: pagerNumCurrent
+          in: query
+          description: ''
+          required: false
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - status
+                  - message
+                  - data
+                properties:
+                  status:
+                    type: integer
+                    examples:
+                      - 200
+                  message:
+                    type: string
+                    examples:
+                      - null
+                    nullable: true
+                  data: &ref_2
+                    $ref: '#/components/schemas/FeedList'
+          headers: {}
+        '400':
+          description: ''
+          content:
+            application/json:
+              schema: &ref_0
+                type: object
+                required:
+                  - status
+                  - message
+                  - data
+                properties:
+                  status:
+                    type: integer
+                    examples:
+                      - 400
+                  message:
+                    type: string
+                    examples:
+                      - 無効なリクエストパラメータ
+                    nullable: true
+                  data:
+                    type: object
+                    properties: {}
+                $ref: '#/components/schemas/BadRequestResponse'
+          headers: {}
+      security:
+        - bearer: []
+    post:
+      summary: フィード投稿
+      deprecated: false
+      description: ''
+      tags:
+        - フィード
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FeedCreateRequest'
+            example: ''
+      responses:
+        '201':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - status
+                  - message
+                  - data
+                properties:
+                  status:
+                    type: integer
+                    examples:
+                      - 201
+                  message:
+                    type: string
+                    examples:
+                      - null
+                    nullable: true
+                  data:
+                    $ref: '#/components/schemas/FeedForMe'
+          headers: {}
+        '400':
+          description: ''
+          content:
+            application/json:
+              schema: *ref_0
+          headers: {}
+        '422':
+          description: ''
+          content:
+            application/json:
+              schema: &ref_5
+                $ref: '#/components/schemas/ValidationErrorResponse'
+          headers: {}
+      security:
+        - bearer: []
+  /api/service/v1/me/feeds/{feedId}:
+    put:
+      summary: フィード更新
+      deprecated: false
+      description: ''
+      tags:
+        - フィード
+      parameters:
+        - name: feedId
+          in: path
+          description: 更新するフィードのID
+          required: true
+          example: ''
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FeedUpdateRequest'
+            example: ''
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - status
+                  - message
+                  - data
+                properties:
+                  status:
+                    type: integer
+                    examples:
+                      - 200
+                  message:
+                    type: string
+                    examples:
+                      - null
+                    nullable: true
+                  data: &ref_7
+                    $ref: '#/components/schemas/Feed'
+          headers: {}
+        '400':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - status
+                  - message
+                  - data
+                properties:
+                  status:
+                    type: integer
+                    examples:
+                      - 400
+                  message:
+                    type: string
+                    examples:
+                      - 無効なリクエストパラメータ
+                    nullable: true
+                  data:
+                    type: array
+                    items:
+                      type: string
+                    nullable: true
+          headers: {}
+        '403':
+          description: ''
+          content:
+            application/json:
+              schema: &ref_1
+                title: ''
+                properties:
+                  status:
+                    type: integer
+                  data:
+                    type: array
+                    items:
+                      type: string
+                  message:
+                    type: string
+                required:
+                  - status
+                  - message
+                  - data
+                $ref: '#/components/schemas/ClientErrorResponse'
+          headers: {}
+        '404':
+          description: ''
+          content:
+            application/json:
+              schema: *ref_1
+          headers: {}
+        '422':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - status
+                  - message
+                  - data
+                properties:
+                  status:
+                    type: integer
+                    examples:
+                      - 422
+                  message:
+                    type: string
+                    examples:
+                      - バリデーションエラー
+                    nullable: true
+                  data:
+                    type: array
+                    items: &ref_6
+                      $ref: '#/components/schemas/ValidationErrorDetail'
+          headers: {}
+      security:
+        - bearer: []
+    delete:
+      summary: フィード削除
+      deprecated: false
+      description: ''
+      tags:
+        - フィード
+      parameters:
+        - name: feedId
+          in: path
+          description: 削除するフィードのID
+          required: true
+          example: ''
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - status
+                  - message
+                  - data
+                properties:
+                  status:
+                    type: integer
+                    examples:
+                      - 200
+                  message:
+                    type: string
+                    examples:
+                      - null
+                    nullable: true
+                  data: &ref_3
+                    $ref: '#/components/schemas/OperationResult'
+          headers: {}
+        '400':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - status
+                  - message
+                  - data
+                properties:
+                  status:
+                    type: integer
+                    examples:
+                      - 400
+                  message:
+                    type: string
+                    examples:
+                      - 無効なリクエストパラメータ
+                    nullable: true
+                  data:
+                    type: object
+                    properties: {}
+          headers: {}
+      security:
+        - bearer: []
+  /api/service/v1/me/feeds:
+    get:
+      summary: 自身に紐づくフィード取得
+      deprecated: false
+      description: ''
+      tags:
+        - フィード
+      parameters:
+        - name: pagerNumCurrent
+          in: query
+          description: ''
+          required: false
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - status
+                  - message
+                  - data
+                properties:
+                  status:
+                    type: integer
+                    examples:
+                      - 200
+                  message:
+                    type: string
+                    examples:
+                      - null
+                    nullable: true
+                  data: *ref_2
+          headers: {}
+        '400':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - status
+                  - message
+                  - data
+                properties:
+                  status:
+                    type: integer
+                    examples:
+                      - 400
+                  message:
+                    type: string
+                    examples:
+                      - 無効なリクエストパラメータ
+                    nullable: true
+                  data:
+                    type: object
+                    properties: {}
+          headers: {}
+      security:
+        - bearer: []
+  /api/service/v1/users/{cognitoUserName}/feeds:
+    get:
+      summary: 特定ユーザーに紐づくフィード取得
+      deprecated: false
+      description: ''
+      tags:
+        - フィード
+      parameters:
+        - name: cognitoUserName
+          in: path
+          description: ''
+          required: true
+          schema:
+            type: string
+        - name: pagerNumCurrent
+          in: query
+          description: ''
+          required: false
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - status
+                  - message
+                  - data
+                properties:
+                  status:
+                    type: integer
+                    examples:
+                      - 200
+                  message:
+                    type: string
+                    examples:
+                      - null
+                    nullable: true
+                  data: *ref_2
+          headers: {}
+        '400':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - status
+                  - message
+                  - data
+                properties:
+                  status:
+                    type: integer
+                    examples:
+                      - 400
+                  message:
+                    type: string
+                    examples:
+                      - 無効なリクエストパラメータ
+                    nullable: true
+                  data:
+                    type: object
+                    properties: {}
+          headers: {}
+      security:
+        - bearer: []
+  /api/service/v1/me/liked-feeds:
+    get:
+      summary: 自身のいいねに紐づくフィード取得
+      deprecated: false
+      description: ''
+      tags:
+        - フィード
+      parameters:
+        - name: pagerNumCurrent
+          in: query
+          description: ''
+          required: false
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - status
+                  - message
+                  - data
+                properties:
+                  status:
+                    type: integer
+                    examples:
+                      - 200
+                  message:
+                    type: string
+                    examples:
+                      - null
+                    nullable: true
+                  data: *ref_2
+          headers: {}
+        '400':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - status
+                  - message
+                  - data
+                properties:
+                  status:
+                    type: integer
+                    examples:
+                      - 400
+                  message:
+                    type: string
+                    examples:
+                      - 無効なリクエストパラメータ
+                    nullable: true
+                  data:
+                    type: object
+                    properties: {}
+          headers: {}
+      security:
+        - bearer: []
+  /api/service/v1/me/feeds/{feedId}/like:
+    post:
+      summary: フィードにいいね
+      deprecated: false
+      description: ''
+      tags:
+        - フィード
+      parameters:
+        - name: feedId
+          in: path
+          description: いいねするフィードのID
+          required: true
+          example: ''
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - status
+                  - message
+                  - data
+                properties:
+                  status:
+                    type: integer
+                    examples:
+                      - 200
+                  message:
+                    type: string
+                    examples:
+                      - null
+                    nullable: true
+                  data: *ref_3
+          headers: {}
+        '400':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - status
+                  - message
+                  - data
+                properties:
+                  status:
+                    type: integer
+                    examples:
+                      - 400
+                  message:
+                    type: string
+                    examples:
+                      - 無効なリクエストパラメータ
+                    nullable: true
+                  data:
+                    type: object
+                    properties: {}
+          headers: {}
+      security:
+        - bearer: []
+  /api/service/v1/me/feeds/{feedId}/unlike:
+    post:
+      summary: フィードのいいねを取り消し
+      deprecated: false
+      description: ''
+      tags:
+        - フィード
+      parameters:
+        - name: feedId
+          in: path
+          description: ''
+          required: true
+          example: ''
+          schema:
+            type: string
+            description: いいねを取り消すフィードのID
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - status
+                  - message
+                  - data
+                properties:
+                  status:
+                    type: integer
+                    examples:
+                      - 200
+                  message:
+                    type: string
+                    examples:
+                      - null
+                    nullable: true
+                  data: *ref_3
+          headers: {}
+        '400':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - status
+                  - message
+                  - data
+                properties:
+                  status:
+                    type: integer
+                    examples:
+                      - 400
+                  message:
+                    type: string
+                    examples:
+                      - 無効なリクエストパラメータ
+                    nullable: true
+                  data:
+                    type: object
+                    properties: {}
+          headers: {}
+      security:
+        - bearer: []
+  /api/service/v1/me/profile:
+    get:
+      summary: プロフィール取得
+      deprecated: false
+      description: ログインユーザーのプロフィール情報を取得
+      tags:
+        - マイページ
+      parameters: []
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - status
+                  - message
+                  - data
+                properties:
+                  status:
+                    type: integer
+                    examples:
+                      - 200
+                  message:
+                    type: string
+                    examples:
+                      - null
+                    nullable: true
+                  data: &ref_4
+                    $ref: '#/components/schemas/UserForMe'
+          headers: {}
+        '400':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - status
+                  - message
+                  - data
+                properties:
+                  status:
+                    type: integer
+                    examples:
+                      - 400
+                  message:
+                    type: string
+                    examples:
+                      - 無効なリクエストパラメータ
+                    nullable: true
+                  data:
+                    type: object
+                    properties: {}
+          headers: {}
+      security:
+        - bearer: []
+    put:
+      summary: プロフィール更新
+      deprecated: false
+      description: プロフィールを更新
+      tags:
+        - マイページ
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MyPageProfileUpdateRequest'
+            example: ''
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - status
+                  - message
+                  - data
+                properties:
+                  status:
+                    type: integer
+                    examples:
+                      - 200
+                  message:
+                    type: string
+                    examples:
+                      - null
+                    nullable: true
+                  data: *ref_4
+          headers: {}
+        '400':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - status
+                  - message
+                  - data
+                properties:
+                  status:
+                    type: integer
+                    examples:
+                      - 400
+                  message:
+                    type: string
+                    examples:
+                      - 無効なリクエストパラメータ
+                    nullable: true
+                  data:
+                    type: object
+                    properties: {}
+          headers: {}
+      security:
+        - bearer: []
+  /api/service/v1/me/mailaddress:
+    put:
+      summary: メールアドレス更新
+      deprecated: false
+      description: |-
+        ユーザーが自身のメールアドレスを更新する
+        cognitoから送信されるメール認証が完了したタイミングでキック
+      tags:
+        - マイページ
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EmailUpdateRequest'
+            example: ''
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema: *ref_4
+          headers: {}
+        '400':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - status
+                  - message
+                  - data
+                properties:
+                  status:
+                    type: integer
+                    examples:
+                      - 400
+                  message:
+                    type: string
+                    examples:
+                      - 無効なリクエストパラメータ
+                    nullable: true
+                  data:
+                    type: object
+                    properties: {}
+          headers: {}
+      security:
+        - bearer: []
+  /api/service/v1/inquiryform:
+    post:
+      summary: お問い合わせ送信
+      deprecated: false
+      description: ''
+      tags: []
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InquiryCreateRequest'
+            example:
+              name: よしだ
+              mailAddress: example@sample.jp
+              title: ログインできません
+              body: なんかよくわからないけどログインできなくなりました。どうにかしてください。
+      responses:
+        '201':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: integer
+                    faker: '201'
+                  message:
+                    type: 'null'
+                  data:
+                    $ref: '#/components/schemas/Inquiry'
+                required:
+                  - status
+                  - message
+                  - data
+              examples:
+                '1':
+                  summary: 成功例
+                  value:
+                    status: 201
+                    message: null
+                    data:
+                      id: 20240704001215-1234
+                      name: よしだ
+                      mailAddress: example@sample.jp
+                      title: ログインできません
+                      body: なんかよくわからないけどログインできなくなりました。どうにかしてください。
+                      createdAt: 2024-07-03 13:55
+                      updatedAt: 2024-07-03 13:55
+          headers: {}
+        '422':
+          description: ''
+          content:
+            application/json:
+              schema: *ref_5
+              examples:
+                '1':
+                  summary: 異常例
+                  value:
+                    status: 422
+                    message: 入力項目に誤りがあります。
+                    data:
+                      - field: mail_address
+                        detail: メールアドレスl形式で入力してください
+          headers: {}
+      security:
+        - bearer: []
+  /api/service/v1/informationlist:
+    get:
+      summary: お知らせ一覧取得
+      deprecated: false
+      description: 公開ステータスのお知らせ情報一覧を取得
+      tags:
+        - お知らせ
+      parameters:
+        - name: pagerNumCurrent
+          in: query
+          description: 返却対象ページャー番号
+          required: false
+          example: 0
+          schema:
+            type: integer
+            minimum: 1
+            examples:
+              - 1
+            nullable: true
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    title: お知らせ情報ID
+                    description: 固定値200を返却　※将来利用想定の暫定設置の為
+                  message:
+                    type: string
+                    description: メッセージがない場合はnullで返却
+                    title: メッセージ
+                    nullable: true
+                  data:
+                    type: object
+                    properties:
+                      information:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            id:
+                              type: integer
+                              title: お知らせ情報ID
+                              examples:
+                                - 1
+                              minimum: 1
+                            startDate:
+                              type: string
+                              examples:
+                                - 2023/05/24 14:15
+                              title: 配信日時
+                              description: YYY/MM/DDで返却
+                            title:
+                              type: string
+                              title: タイトル
+                              description: 全文返却
+                              examples:
+                                - これはサンプルお知らせ一のタイトルです。
+                            body:
+                              type: string
+                              title: 本文
+                              description: 全文返却
+                              examples:
+                                - これはサンプルお知らせ一の本文です。
+                          required:
+                            - id
+                            - body
+                            - startDate
+                            - title
+                        title: お知らせ情報
+                        description: |-
+                          お知らせ別データオブジェクトが格納された配列
+                          配信日時の降順でソートしたものを返却
+                          0件時は空の配列として返却
+                      pagerNumMax:
+                        type: integer
+                        examples:
+                          - 3
+                        minimum: 1
+                        title: 最大ページャー数
+                        description: ページャーの最大数
+                    title: 返却データ
+                    description: 正常時のみ返却
+                    required:
+                      - information
+                      - pagerNumMax
+                required:
+                  - message
+                  - status
+          headers: {}
+        '400':
+          description: ''
+          content:
+            application/json:
+              schema: *ref_0
+          headers: {}
+      security:
+        - bearer: []
+  /api/service/v1/informationdetail:
+    get:
+      summary: お知らせ詳細取得
+      deprecated: false
+      description: お知らせ詳細情報を取得
+      tags:
+        - お知らせ
+      parameters:
+        - name: informationId
+          in: query
+          description: お知らせ情報ID
+          required: true
+          example: 0
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    title: 処理結果コード
+                    description: 固定値200を返却　※将来利用想定の暫定設置の為
+                  message:
+                    type: string
+                    title: メッセージ
+                    description: メッセージがない場合はnullで返却
+                    nullable: true
+                  data:
+                    type: object
+                    properties:
+                      information:
+                        title: お知らせ情報
+                        type: object
+                        properties:
+                          informationId:
+                            type: integer
+                            title: お知らせ情報ID
+                            examples:
+                              - 1
+                            minimum: 1
+                          startDate:
+                            type: string
+                            examples:
+                              - 2023/05/24 14:15
+                            title: 配信日時
+                            description: YYYY/MM/DDで返却
+                          title:
+                            type: string
+                            title: タイトル
+                            description: 全文返却
+                            examples:
+                              - これはサンプルお知らせ一のタイトルです。
+                          body:
+                            type: string
+                            title: 本文
+                            description: 全文返却
+                            examples:
+                              - これはサンプルお知らせ一の本文です。
+                        required:
+                          - informationId
+                          - body
+                          - startDate
+                          - title
+                    title: 返却データ
+                    description: 正常時のみ返却
+                required:
+                  - status
+                  - message
+          headers: {}
+        '400':
+          description: ''
+          content:
+            application/json:
+              schema: *ref_0
+          headers: {}
+      security:
+        - bearer: []
+  /api/admin/v1/userlist:
+    get:
+      summary: ユーザーリスト取得
+      deprecated: false
+      description: "登録済みユーザー情報の一覧を取得\t\t\t\t\t\t\t\t\t\t\t"
+      tags:
+        - ユーザー
+      parameters:
+        - name: searchKeyword
+          in: query
+          description: 検索キーワード
+          required: false
+          schema:
+            type: string
+            nullable: true
+        - name: sortColumn
+          in: query
+          description: ソート対象カラム　1：メールアドレス
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            examples:
+              - 1
+            nullable: true
+        - name: sortType
+          in: query
+          description: |-
+            ソート種別　1：昇順、2：降順
+            ※ソート対象カラムが未指定の場合利用しない
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            examples:
+              - 1
+        - name: pagerNumCurrent
+          in: query
+          description: 返却対象ページャー番号
+          required: false
+          example: 0
+          schema:
+            type: integer
+            minimum: 1
+            examples:
+              - 1
+            nullable: true
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: integer
+                    title: お知らせ情報ID
+                    description: 固定値200を返却　※将来利用想定の暫定設置の為
+                  message:
+                    type: string
+                    description: メッセージがない場合はnullで返却
+                    title: メッセージ
+                    nullable: true
+                  data:
+                    type: object
+                    properties:
+                      users:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            cognitoUserName:
+                              type: string
+                              title: コグニートID
+                              description: ユーザー別データオブジェクト内のプロパティ
+                              examples:
+                                - これはコグニートIDのサンプルです。
+                            mailaddress:
+                              type: string
+                              title: メールアドレス
+                              description: ユーザー別データオブジェクト内のプロパティ
+                              examples:
+                                - example@sample.jp
+                          required:
+                            - cognitoUserName
+                            - mailaddress
+                        title: ユーザー情報
+                        description: |-
+                          ユーザー別データオブジェクトが格納された配列
+                          0件時は空の配列として返却
+                      pagerNumMax:
+                        type: integer
+                        title: 最大ページャー数
+                        minimum: 1
+                        description: ページャーの最大数
+                    title: 返却データ
+                    description: 正常時のみ返却
+                    required:
+                      - users
+                      - pagerNumMax
+                required:
+                  - status
+          headers: {}
+        '400':
+          description: ''
+          content:
+            application/json:
+              schema: *ref_0
+          headers: {}
+      security:
+        - bearer: []
+  /api/admin/v1/userdetail:
+    post:
+      summary: ユーザー情報取得
+      deprecated: false
+      description: 登録済みユーザーの詳細情報を取得
+      tags:
+        - ユーザー
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                mailaddress:
+                  type: string
+              required:
+                - mailaddress
+            example:
+              mailaddress: example@pivot.jp
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: integer
+                    title: お知らせ情報ID
+                    description: 固定値200を返却　※将来利用想定の暫定設置の為
+                  message:
+                    type: string
+                    description: メッセージがない場合はnullで返却
+                    title: メッセージ
+                    nullable: true
+                  data:
+                    type: object
+                    properties:
+                      user:
+                        type: object
+                        properties:
+                          cognitousername:
+                            type: string
+                            title: コグニートID
+                          mailaddress:
+                            type: string
+                            title: メールアドレス
+                          memo:
+                            type: string
+                            title: メモ
+                            nullable: true
+                        title: ユーザー情報
+                        required:
+                          - cognitousername
+                          - mailaddress
+                    title: 返却データ
+                    description: 正常時のみ返却
+                    required:
+                      - user
+                required:
+                  - status
+          headers: {}
+        '400':
+          description: ''
+          content:
+            application/json:
+              schema:
+                title: ''
+                type: object
+                properties:
+                  status:
+                    type: integer
+                    title: 処理結果コード
+                    description: 固定値400を返却
+                  message:
+                    type: string
+                    title: メッセージ
+                    description: メッセージがない場合はnullで返却
+                    examples:
+                      - 無効なリクエストパラメータ
+                  data:
+                    type: array
+                    items:
+                      type: string
+                    nullable: true
+                required:
+                  - status
+                  - message
+                  - data
+          headers: {}
+        '422':
+          description: ''
+          content:
+            application/json:
+              schema: *ref_0
+          headers: {}
+      security:
+        - bearer: []
+  /api/admin/v1/userdelete:
+    post:
+      summary: ユーザー削除
+      deprecated: false
+      description: ユーザー情報を削除（物理削除）
+      tags:
+        - ユーザー
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                mailaddress:
+                  type: string
+              required:
+                - mailaddress
+            example:
+              mailaddress: example@pivot.jp
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: integer
+                    title: お知らせ情報ID
+                    description: 固定値200を返却　※将来利用想定の暫定設置の為
+                  message:
+                    type: string
+                    description: メッセージがない場合はnullで返却
+                    title: メッセージ
+                    nullable: true
+                  data:
+                    type: object
+                    properties:
+                      deletedUser:
+                        type: object
+                        properties:
+                          mailaddress:
+                            type: string
+                            title: メールアドレス
+                        title: ユーザー情報
+                        required:
+                          - mailaddress
+                    title: 返却データ
+                    description: 正常時のみ返却
+                    required:
+                      - deletedUser
+                required:
+                  - status
+          headers: {}
+        '400':
+          description: ''
+          content:
+            application/json:
+              schema:
+                title: ''
+                type: object
+                properties:
+                  status:
+                    type: integer
+                    title: 処理結果コード
+                    description: 固定値400を返却
+                  message:
+                    type: string
+                    title: メッセージ
+                    description: メッセージがない場合はnullで返却
+                    examples:
+                      - 無効なリクエストパラメータ
+                  data:
+                    type: array
+                    items:
+                      type: string
+                    nullable: true
+                required:
+                  - status
+                  - message
+                  - data
+          headers: {}
+        '422':
+          description: ''
+          content:
+            application/json:
+              schema: *ref_0
+          headers: {}
+      security:
+        - bearer: []
+  /api/system/useradd:
+    post:
+      summary: ユーザー情報登録
+      deprecated: false
+      description: Cognitoで新規登録が完了したときにユーザー情報を登録する
+      tags:
+        - ユーザー
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                mailaddress:
+                  type: string
+                cognitoUserName:
+                  type: string
+              required:
+                - mailaddress
+                - cognitoUserName
+            example:
+              data:
+                mailaddress: example@pivot.jp
+                cognitoUserName: hassdfdfasdfsdfssdfsdfaf
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: integer
+                    title: お知らせ情報ID
+                    description: 固定値200を返却　※将来利用想定の暫定設置の為
+                  message:
+                    type: string
+                    title: メッセージ
+                    description: メッセージがない場合はnullで返却
+                    nullable: true
+                  data:
+                    type: object
+                    properties: {}
+                    title: 返却データ
+                    description: 正常時のみ返却
+                required:
+                  - status
+          headers: {}
+        '400':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: integer
+                    title: 処理結果コード
+                    description: 固定値400を返却
+                  message:
+                    type: string
+                    title: メッセージ
+                    description: メッセージがない場合はnullで返却
+                    examples:
+                      - 無効なリクエストパラメータ
+                  data:
+                    type: array
+                    items:
+                      type: string
+                    nullable: true
+                required:
+                  - status
+                  - message
+                  - data
+          headers: {}
+      security:
+        - bearer: []
+  /api/admin/v1/informationlist:
+    get:
+      summary: お知らせ一覧取得
+      deprecated: false
+      description: 登録済みのお知らせ情報一覧を取得
+      tags:
+        - お知らせ
+      parameters:
+        - name: searchKeyword
+          in: query
+          description: 検索キーワード
+          required: false
+          schema:
+            type: string
+            nullable: true
+        - name: filterType
+          in: query
+          description: |-
+            絞り込み種別　1：公開中、2：非公開、3：公開待ち、4：公開期間終了
+            ※省略時は「全て表示」
+          required: false
+          schema:
+            type: integer
+            examples:
+              - 1
+            minimum: 1
+            nullable: true
+        - name: sortColomn
+          in: query
+          description: ソート対象カラム　1：配信日、2：タイトル、3：ステータス
+          required: false
+          schema:
+            type: integer
+            examples:
+              - 1
+            minimum: 1
+            nullable: true
+        - name: sortType
+          in: query
+          description: 返却対象ページャー番号　省略時は全リストを返却
+          required: false
+          schema:
+            type: integer
+            examples:
+              - 1
+            minimum: 1
+            nullable: true
+        - name: pagerNumCurrent
+          in: query
+          description: 返却対象ページャー番号
+          required: false
+          example: 0
+          schema:
+            type: integer
+            minimum: 1
+            examples:
+              - 1
+            nullable: true
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    title: お知らせ情報ID
+                    description: 固定値200を返却　※将来利用想定の暫定設置の為
+                  message:
+                    type: string
+                    description: メッセージがない場合はnullで返却
+                    title: メッセージ
+                    nullable: true
+                  data:
+                    type: object
+                    properties:
+                      information:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            id:
+                              type: integer
+                              title: お知らせ情報ID
+                              examples:
+                                - 1
+                              minimum: 1
+                            startDate:
+                              type: string
+                              examples:
+                                - 2023/05/24 14:15
+                              title: 配信日時
+                              description: YYY/MM/DDで返却
+                            title:
+                              type: string
+                              title: タイトル
+                              description: 全文返却
+                              examples:
+                                - これはサンプルお知らせ一のタイトルです。
+                            body:
+                              type: string
+                              title: 本文
+                              description: 全文返却
+                              examples:
+                                - これはサンプルお知らせ一の本文です。
+                            publishStatus:
+                              type: integer
+                              title: 公開ステータス
+                              minimum: 1
+                              examples:
+                                - 1
+                              description: 1：公開中、2：非公開、3：公開待ち、4：公開期間終了
+                          required:
+                            - id
+                            - body
+                            - startDate
+                            - title
+                            - publishStatus
+                        title: お知らせ情報
+                        description: |-
+                          お知らせ別データオブジェクトが格納された配列
+                          配信日時の降順でソートしたものを返却
+                          0件時は空の配列として返却
+                      pagerNumMax:
+                        type: integer
+                        examples:
+                          - 3
+                        minimum: 1
+                        title: 最大ページャー数
+                        description: ページャーの最大数
+                    title: 返却データ
+                    description: 正常時のみ返却
+                    required:
+                      - information
+                      - pagerNumMax
+                required:
+                  - status
+          headers: {}
+        '400':
+          description: ''
+          content:
+            application/json:
+              schema: *ref_0
+          headers: {}
+      security:
+        - bearer: []
+  /api/admin/v1/informationdetail:
+    get:
+      summary: お知らせ詳細取得
+      deprecated: false
+      description: 登録済みお知らせ詳細情報を取得
+      tags:
+        - お知らせ
+      parameters:
+        - name: informationId
+          in: query
+          description: お知らせ情報ID
+          required: true
+          example: 0
+          schema:
+            type: integer
+            minimum: 1
+            examples:
+              - 1
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    title: 処理結果コード
+                    description: 固定値200を返却　※将来利用想定の暫定設置の為
+                  message:
+                    type: string
+                    title: メッセージ
+                    description: メッセージがない場合はnullで返却
+                    nullable: true
+                  data:
+                    type: object
+                    properties:
+                      information:
+                        title: お知らせ情報
+                        type: object
+                        properties:
+                          informationId:
+                            type: integer
+                            title: お知らせ情報ID
+                            examples:
+                              - 1
+                            minimum: 1
+                          title:
+                            type: string
+                            title: タイトル
+                            description: 全文返却
+                            examples:
+                              - これはサンプルお知らせ一のタイトルです。
+                          startDate:
+                            type: string
+                            examples:
+                              - 2023/05/24 14:15
+                            title: 配信日時
+                            description: YYYY/MM/DDで返却
+                          endDate:
+                            type: string
+                            title: 終了日時
+                            description: YYYY/MM/DDで返却
+                            examples:
+                              - 2023/05/24 14:15
+                            nullable: true
+                          body:
+                            type: string
+                            title: 本文
+                            description: 全文返却
+                            examples:
+                              - これはサンプルお知らせ一の本文です。
+                          publishStatus:
+                            type: integer
+                            title: 公開ステータス
+                            minimum: 1
+                            examples:
+                              - 1
+                            description: 1：公開、2：非公開
+                        required:
+                          - informationId
+                          - body
+                          - startDate
+                          - title
+                          - publishStatus
+                    title: 返却データ
+                    description: 正常時のみ返却
+                required:
+                  - status
+                  - message
+          headers: {}
+        '400':
+          description: ''
+          content:
+            application/json:
+              schema: *ref_0
+          headers: {}
+      security:
+        - bearer: []
+  /api/admin/v1/informationdelete:
+    post:
+      summary: お知らせ削除
+      deprecated: false
+      description: お知らせ情報を削除する（論理削除）
+      tags:
+        - お知らせ
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                informationId:
+                  type: integer
+              required:
+                - informationId
+            example:
+              informationId: 2
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    title: お知らせ情報ID
+                    description: 固定値200を返却　※将来利用想定の暫定設置の為
+                  message:
+                    type: string
+                    description: メッセージがない場合はnullで返却
+                    title: メッセージ
+                    nullable: true
+                  data:
+                    type: object
+                    properties:
+                      deletedInformation:
+                        type: object
+                        properties:
+                          informationId:
+                            type: integer
+                            title: お知らせ情報ID
+                            description: 削除されたお知らせID
+                            minimum: 1
+                            examples:
+                              - 1
+                        title: お知らせ情報
+                        required:
+                          - informationId
+                    title: 返却データ
+                    description: 正常時のみ返却
+                    required:
+                      - deletedInformation
+                required:
+                  - status
+          headers: {}
+        '400':
+          description: ''
+          content:
+            application/json:
+              schema:
+                title: ''
+                type: object
+                properties:
+                  status:
+                    type: integer
+                    title: 処理結果コード
+                    description: 固定値400を返却
+                  message:
+                    type: string
+                    title: メッセージ
+                    description: メッセージがない場合はnullで返却
+                    examples:
+                      - 無効なリクエストパラメータ
+                  data:
+                    type: array
+                    items:
+                      type: string
+                    nullable: true
+                required:
+                  - status
+                  - message
+                  - data
+          headers: {}
+        '422':
+          description: ''
+          content:
+            application/json:
+              schema: *ref_0
+          headers: {}
+      security:
+        - bearer: []
+  /api/admin/v1/informationupdate:
+    post:
+      summary: お知らせ登録・更新
+      deprecated: false
+      description: お知らせ情報を登録または更新する
+      tags:
+        - お知らせ
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                informationId:
+                  type: integer
+                title:
+                  type: string
+                startDate:
+                  type: string
+                endDate:
+                  type: string
+                body:
+                  type: string
+                publishStatus:
+                  type: integer
+              required:
+                - informationId
+                - title
+                - startDate
+                - endDate
+                - body
+                - publishStatus
+            example:
+              informationId: 2
+              title: お知らせのサンプルタイトル
+              startDate: '2024-06-04 00:00:00'
+              endDate: '2024-12-04 00:00:00'
+              body: お知らせのサンプル本文
+              publishStatus: 1
+      responses:
+        '200':
+          description: ''
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    title: お知らせ情報ID
+                    description: 固定値200を返却　※将来利用想定の暫定設置の為
+                  message:
+                    type: string
+                    description: メッセージがない場合はnullで返却
+                    title: メッセージ
+                    nullable: true
+                  data:
+                    type: object
+                    properties:
+                      updatedInformation:
+                        type: object
+                        properties:
+                          informationId:
+                            type: integer
+                            title: お知らせ情報ID
+                            description: 削除されたお知らせID
+                            minimum: 1
+                            examples:
+                              - 1
+                        title: お知らせ情報
+                        required:
+                          - informationId
+                    title: 返却データ
+                    description: 正常時のみ返却
+                    required:
+                      - updatedInformation
+                required:
+                  - status
+          headers: {}
+        '400':
+          description: ''
+          content:
+            application/json:
+              schema:
+                title: ''
+                type: object
+                properties:
+                  status:
+                    type: integer
+                    title: 処理結果コード
+                    description: 固定値400を返却
+                  message:
+                    type: string
+                    title: メッセージ
+                    description: メッセージがない場合はnullで返却
+                    examples:
+                      - 無効なリクエストパラメータ
+                  data:
+                    type: array
+                    items:
+                      type: string
+                    nullable: true
+                required:
+                  - status
+                  - message
+                  - data
+          headers: {}
+        '422':
+          description: ''
+          content:
+            application/json:
+              schema: *ref_0
+          headers: {}
+      security:
+        - bearer: []
+components:
+  schemas:
+    BadRequestResponse:
+      type: object
+      required:
+        - status
+        - message
+        - data
+      properties:
+        status:
+          type: integer
+          title: 処理結果コード
+          description: 固定値400を返却
+        message:
+          type: string
+          title: メッセージ
+          description: メッセージがない場合はnullで返却
+          examples:
+            - 無効なリクエストパラメータ
+        data:
+          type: array
+          items:
+            type: string
+          nullable: true
+    ClientErrorResponse:
+      title: ''
+      type: object
+      properties:
+        status:
+          type: integer
+        message:
+          type: string
+          faker: 入力情報に誤りがあります
+        data:
+          type: array
+          items:
+            type: string
+      required:
+        - status
+        - message
+        - data
+    ValidationErrorResponse:
+      type: object
+      required:
+        - status
+        - message
+        - data
+      properties:
+        status:
+          type: integer
+          examples:
+            - 422
+          faker: '422'
+        message:
+          type: string
+          examples:
+            - バリデーションエラー
+          faker: 入力項目に誤りがあります。
+        data:
+          type: array
+          items: *ref_6
+    ValidationErrorDetail:
+      properties:
+        field:
+          type: string
+          examples:
+            - body
+          faker: mail_address
+        detail:
+          type: string
+          examples:
+            - 投稿メッセージを入力してください
+          faker: メールアドレスl形式で入力してください
+      required:
+        - field
+        - detail
+      type: object
+    InquiryCreateRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          description: 名前。50文字まで。
+          faker: よしだ
+        mailAddress:
+          type: string
+          description: メールアドレス
+          faker: example@sample.jp
+        title:
+          type: string
+          description: 件名。100文字まで。
+          faker: ログインできません
+        body:
+          type: string
+          description: お問い合わせ内容。500文字まで。
+          faker: なんかよくわからないけどログインできなくなりました。どうにかしてください。
+      required:
+        - name
+        - mailAddress
+        - title
+        - body
+    Inquiry:
+      type: object
+      properties:
+        id:
+          type: string
+          description: yMMddHHmmss-{ランダム生成した4桁半角数}
+          faker: 20240704001215-1234
+        name:
+          type: string
+          description: 名前。50文字まで。
+          faker: よしだ
+        mailAddress:
+          type: string
+          description: メールアドレス
+          faker: example@sample.jp
+        title:
+          type: string
+          description: 件名。100文字まで。
+          faker: ログインできません
+        body:
+          type: string
+          description: お問い合わせ内容。500文字まで。
+          faker: なんかよくわからないけどログインできなくなりました。どうにかしてください。
+        createdAt:
+          type: string
+          description: YYYY/MM/DD hh:mm
+          faker: 2024-07-03 13:55
+        updatedAt:
+          type: string
+          description: YYYY/MM/DD hh:mm
+          faker: 2024-07-03 13:55
+      required:
+        - name
+        - mailAddress
+        - title
+        - body
+        - id
+        - createdAt
+        - updatedAt
+    FeedUpdateRequest:
+      type: object
+      properties:
+        body:
+          type: string
+          examples:
+            - これは更新されたフィードメッセージです。
+        deleteImageIds:
+          type: array
+          items:
+            type: integer
+          description: 削除したい画像のIDを指定。最大3つまで。対象のフィードに関連しない画像IDの場合はエラー。
+          maxItems: 3
+        images:
+          type: array
+          items:
+            type: string
+            format: base64
+          description: >-
+            ファイルのデータをBase64でエンコードした文字列。(現在の画像数 + 追加したい画像数 - 削除したい画像数)
+            が3を超える場合はエラー。
+          examples:
+            - - abcde
+              - fghij
+          maxItems: 3
+      required:
+        - images
+        - body
+        - deleteImageIds
+    UserForMe:
+      type: object
+      required:
+        - cognitoUserName
+        - nickName
+        - mailaddress
+        - imageUrl
+      properties:
+        cognitoUserName:
+          type: string
+          examples:
+            - user123
+        nickName:
+          type: string
+          examples:
+            - hogefuga
+        mailaddress:
+          type: string
+          format: email
+          examples:
+            - user01@example.com
+        imageUrl:
+          type: string
+          format: url
+          examples:
+            - https://example.com/path/to/image1.jpg
+          nullable: true
+    FeedCreateRequest:
+      type: object
+      required:
+        - body
+        - images
+        - videos
+      properties:
+        body:
+          type: string
+          examples:
+            - これはサンプルフィードのメッセージです。
+        images:
+          type: array
+          items:
+            type: string
+            format: base64
+          description: ファイルのデータをBase64でエンコードした文字列。最大3つまで
+          examples:
+            - - abcde
+              - fghij
+          nullable: true
+        videos:
+          type: array
+          items:
+            type: string
+            format: base64
+          description: ファイルのデータをBase64でエンコードした文字列。最大1つまで
+          examples:
+            - - abcde
+              - fghij
+          nullable: true
+    FeedImage:
+      type: object
+      properties:
+        id:
+          type: integer
+          examples:
+            - 1
+        url:
+          type: string
+          format: uri
+          examples:
+            - https://example.com/path/to/image1.jpg
+      required:
+        - id
+        - url
+    FeedList:
+      type: object
+      required:
+        - feeds
+        - pagerNumCurrent
+        - isLastPage
+      properties:
+        feeds:
+          type: array
+          items: *ref_7
+        pagerNumCurrent:
+          type: integer
+          examples:
+            - 3
+        isLastPage:
+          type: boolean
+    Feed:
+      type: object
+      required:
+        - id
+        - body
+        - images
+        - likeCount
+        - byMe
+        - meLiked
+        - createdAt
+        - updatedAt
+        - imageUrl
+        - userInfo
+      properties:
+        id:
+          type: integer
+          examples:
+            - 1
+        body:
+          type: string
+          examples:
+            - これはサンプルフィードのメッセージです。
+        images:
+          type: array
+          items: &ref_8
+            $ref: '#/components/schemas/FeedImage'
+          nullable: true
+        likeCount:
+          type: integer
+          examples:
+            - 5
+        byMe:
+          type: boolean
+          examples:
+            - true
+        meLiked:
+          type: boolean
+          examples:
+            - false
+        createdAt:
+          type: string
+          examples:
+            - 2023/05/24 14:15
+        updatedAt:
+          type: string
+          examples:
+            - 2023/05/24 14:15
+        userInfo:
+          $ref: '#/components/schemas/User'
+        imageUrl:
+          type: array
+          items:
+            type: string
+            description: 現状はimageUrl後程変わるかも
+    User:
+      type: object
+      required:
+        - nickName
+        - imageUrl
+      properties:
+        nickName:
+          type: string
+          examples:
+            - hogefuga
+        imageUrl:
+          type: string
+          format: url
+          examples:
+            - https://example.com/path/to/image1.jpg
+          nullable: true
+    FeedForMe:
+      type: object
+      required:
+        - id
+        - body
+        - images
+        - likeCount
+        - byMe
+        - meLiked
+        - createdAt
+        - updatedAt
+      properties:
+        id:
+          type: integer
+          examples:
+            - 1
+        body:
+          type: string
+          examples:
+            - これはサンプルフィードのメッセージです。
+        images:
+          type: array
+          items: *ref_8
+          nullable: true
+        likeCount:
+          type: integer
+          examples:
+            - 5
+        byMe:
+          type: boolean
+          examples:
+            - true
+        meLiked:
+          type: boolean
+          examples:
+            - false
+        createdAt:
+          type: string
+          format: date-time
+          examples:
+            - 2023/05/24 14:15
+        updatedAt:
+          type: string
+          format: date-time
+          examples:
+            - 2023/05/24 14:15
+        userInfo: *ref_4
+    OperationResult:
+      properties:
+        success:
+          type: boolean
+          examples:
+            - true
+      required:
+        - success
+      type: object
+    MyPageProfileUpdateRequest:
+      type: object
+      properties:
+        image:
+          type: string
+          description: |-
+            base64エンコード結果の文字列
+            nullが渡された場合は未登録状態に戻す（削除処理扱い）
+          examples:
+            - xxxxxxxxx
+          nullable: true
+        nickName:
+          type: string
+          description: |-
+            ニックネーム
+            一度登録した後は未登録状態に戻すことは不可とする
+          examples:
+            - ニックネーム
+    EmailUpdateRequest:
+      type: object
+      required:
+        - mailaddress
+      properties:
+        mailaddress:
+          type: string
+          description: メールアドレス
+          examples:
+            - user01@example.com
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+servers:
+  - url: https://api.studio23c.com
+    description: テスト環境
+security: []

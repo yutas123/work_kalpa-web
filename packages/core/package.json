@@ -1,0 +1,57 @@
+{
+  "name": "@kalpa-web/core",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    "./utils/fileToBase64": "./src/utils/fileToBase64.ts",
+    "./utils/IsApp": "./src/utils/IsApp.ts",
+    "./utils/urlToBase64": "./src/utils/urlToBase64.ts",
+    "./libs/Cognito/aws-exports": "./src/libs/Cognito/aws-exports.ts",
+    "./libs/Cognito/auth": "./src/libs/Cognito/auth.ts",
+    "./libs/Api/openapi-react-query": "./src/libs/Api/openapi-react-query.ts",
+    "./libs/Api/middleware/debug": "./src/libs/Api/middleware/debug.ts",
+    "./libs/Api/middleware/auth": "./src/libs/Api/middleware/auth.ts",
+    "./libs/Api/clientConfig": "./src/libs/Api/clientConfig.ts",
+    "./libs/Api": "./src/libs/Api/index.ts",
+    "./hooks/useIntersectionObserver": "./src/hooks/useIntersectionObserver.ts",
+    "./hooks/useAuth": "./src/hooks/useAuth.tsx",
+    "./hooks/useDebounceValue": "./src/hooks/useDebounceValue.ts",
+    "./hooks/admin/useUserList": "./src/hooks/admin/useUserList.ts",
+    "./hooks/admin/useUserDetail": "./src/hooks/admin/useUserDetail.ts",
+    "./hooks/admin/useInformationList": "./src/hooks/admin/useInformationList.ts",
+    "./hooks/admin/useInformationDetail": "./src/hooks/admin/useInformationDetail.ts",
+    "./hooks/useThrottleCallback": "./src/hooks/useThrottleCallback.ts",
+    "./hooks/useApiClient": "./src/hooks/useApiClient.ts",
+    "./hooks/useCookie": "./src/hooks/useCookie.ts",
+    "./hooks/useThrottleValue": "./src/hooks/useThrottleValue.ts",
+    "./hooks/useDebounceCallback": "./src/hooks/useDebounceCallback.ts",
+    "./hooks/service/useInformationList": "./src/hooks/service/useInformationList.ts",
+    "./hooks/service/useFeedList": "./src/hooks/service/useFeedList.ts",
+    "./hooks/service/useInformationDetail": "./src/hooks/service/useInformationDetail.ts",
+    "./hooks/service/useMediaFileHandler": "./src/hooks/service/useMediaFileHandler.ts",
+    "./hooks/service/useProfile": "./src/hooks/service/useProfile.ts",
+    "./hooks/useUnmount": "./src/hooks/useUnmount.ts",
+    "./consts/fields/cms": "./src/consts/fields/cms.ts",
+    "./consts/fields/web": "./src/consts/fields/web.ts",
+    "./consts/error": "./src/consts/error/index.ts",
+    "./store/SettingStore": "./src/store/SettingStore.ts",
+    "./store/useAuthStore": "./src/store/useAuthStore.ts"
+  },
+  "scripts": {
+    "dev": "bun ../../scripts/sync-exports.ts",
+    "lint": "eslint .",
+    "generate:component": "turbo gen react-component",
+    "check-types": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@tanstack/react-query-next-experimental": "^5.65.1",
+    "openapi-fetch": "^0.13.4",
+    "openapi-react-query": "^0.3.0"
+  },
+  "devDependencies": {
+    "@kalpa-web/typescript-config": "*",
+    "@types/lodash-es": "^4.17.12"
+  }
+}

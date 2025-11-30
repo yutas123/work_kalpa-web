@@ -1,0 +1,209 @@
+.sb-code,
+.sb-code p {
+  padding: 8px !important;
+  margin: 0px !important;
+  overflow-wrap: normal !important;
+  background: rgb(244, 245, 247) !important;
+  border-radius: 3px !important;
+  font-family: SFMono-Medium, 'SF Mono', 'Segoe UI Mono', 'Roboto Mono',
+    'Ubuntu Mono', Menlo, Consolas, Courier, monospace !important;
+  font-size: 12px !important;
+  overflow-x: auto !important;
+}
+
+.sb-code p .c1 {
+  color: rgb(153, 153, 136) !important;
+  font-style: italic !important;
+}
+
+.sb-container {
+  margin-bottom: 48px;
+}
+
+.sb-section {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+}
+
+img {
+  object-fit: cover;
+}
+
+.sb-section-title {
+  margin-bottom: 32px;
+}
+
+.sb-section a:not(h1 a, h2 a, h3 a) {
+  font-size: 14px;
+}
+
+.sb-section-item,
+.sb-grid-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.sb-section-item-heading {
+  padding-top: 20px !important;
+  padding-bottom: 5px !important;
+  margin: 0 !important;
+}
+
+.sb-section-item-paragraph {
+  margin: 0;
+  padding-bottom: 10px;
+}
+
+.sb-chevron {
+  margin-left: 5px;
+}
+
+.sb-features-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-gap: 32px 20px;
+}
+
+.sb-socials {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.sb-socials p {
+  margin-bottom: 10px;
+}
+
+.sb-explore-image {
+  max-height: 32px;
+  align-self: flex-start;
+}
+
+.sb-addon {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  position: relative;
+  background-color: #eef3f8;
+  border-radius: 5px;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  background: #eef3f8;
+  margin-bottom: 48px;
+  overflow: hidden;
+  /* 这两种风格可以根据需要选择使用 */
+  /* 样式变体1: 固定高度 */
+  /* height: 180px; */
+  /* 样式变体2: 使用内边距 */
+  padding: 48px;
+}
+
+.sb-addon-text {
+  padding-left: 48px;
+  max-width: 240px;
+}
+
+.sb-addon-text.full-width {
+  max-width: 100%;
+}
+
+.sb-addon-text h4 {
+  padding-top: 0px;
+}
+
+.sb-addon-img {
+  position: absolute;
+  left: 345px;
+  top: 0;
+  height: 100%;
+  width: 200%;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.sb-addon-img img {
+  width: 650px;
+  transform: rotate(-15deg);
+  margin-left: 40px;
+  margin-top: -72px;
+  box-shadow: 0 0 1px rgba(255, 255, 255, 0);
+  backface-visibility: hidden;
+}
+
+@media screen and (max-width: 800px) {
+  .sb-addon-img {
+    left: 300px;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .sb-section {
+    flex-direction: column;
+  }
+
+  .sb-features-grid {
+    grid-template-columns: repeat(1, 1fr);
+  }
+
+  .sb-socials {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .sb-addon {
+    height: 280px;
+    align-items: flex-start;
+    padding-top: 32px;
+    overflow: hidden;
+  }
+
+  .sb-addon-text {
+    padding-left: 24px;
+  }
+
+  .sb-addon-img {
+    right: 0;
+    left: 0;
+    top: 130px;
+    bottom: 0;
+    overflow: hidden;
+    height: auto;
+    width: 124%;
+  }
+
+  .sb-addon-img img {
+    width: 1200px;
+    transform: rotate(-12deg);
+    margin-left: 0;
+    margin-top: 48px;
+    margin-bottom: -40px;
+    margin-left: -24px;
+  }
+}
+
+/* 特殊样式定义 */
+.sb-addon-table {
+  position: relative;
+  z-index: 1;
+}
+
+.sb-addon-table thead {
+  background-color: #dee6ee;
+}
+
+.sb-addon-table tbody {
+  background-color: #fdfdfd;
+}
+
+.sb-addon-table th,
+.sb-addon-table th {
+  min-width: 3em;
+}
+
+.sb-addon-table b {
+  display: block;
+}
+
+.sb-time {
+  text-align: right;
+}
